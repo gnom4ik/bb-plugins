@@ -1,10 +1,33 @@
 # Bureaucat for BB
 
-Browse and manage Bureaucat tasks through the `bcat` CLI. Open **Tasks** in BB
+Browse and manage Bureaucat tasks through the `bcat` CLI. Open **Bureaucat** in BB
 navigation, in a thread's right-panel **New tab** menu, or from the new-thread
-composer's panel actions. The sidebar switches between the list and task details.
+composer's panel actions. The same workspace is available in navigation and thread panels.
 
-## Features
+## Workspace
+
+The Bureaucat header switches between Tasks, Board, Pages, Cycles, Modules,
+Views, Members, Stats, Workflows and Settings. More exposes the complete supported
+operation catalog, including workspaces, notifications, task relationships and
+comment reads. Existing `/plugins/bureaucat/tasks` links still open the workspace.
+
+Choose a project, then an operation. Read views load automatically when the
+project is selected. Forms expose the operation's supported fields and show its
+result. Changes require submitting the form with its explicit confirmation
+checked. Changing a field clears confirmation. Permissions remain enforced by
+Bureaucat. Complex workflow graphs and filter trees use JSON fields; use the
+Open in Bureaucat link for its visual editor. The board groups the current task
+page by state, with pagination and filters visible. It does not load an entire
+project or support dragging cards.
+
+Requires the official **v0.16.45 or newer CLI** for the broader workspace.
+The pinned installer verifies v0.16.45 for all four supported platforms.
+The 103-operation catalog in `operations.json` comes from upstream commit
+`fe2ec17` (`internal/assistant/tools.go`). Upload operations are excluded because
+CLI uploads are not supported. New reads and changes use `bureaucat api` on the
+selected machine. Credentials remain CLI-owned.
+
+## Task features
 
 - Assigned tasks and project tasks, text search, state and priority filters.
 - Project filters for labels, assignee or creator (username or user UUID), workflow state
@@ -50,6 +73,10 @@ as a default.
 
 All commands accept `--machine ID` and `--json`. Use subcommand `--help` for flags.
 
+- `operations --json` lists supported API operations and their parameters.
+- `api list-pages --params '{"project_key":"DEV"}' --json` reads project pages.
+- `api create-page --params '{"project_key":"DEV","title":"Handbook"}' --yes`
+  creates a page. All catalog writes require `--yes`.
 - Reads: `whoami`, `projects [--q TEXT --page N]`, `mytasks`, `tasks PROJECT`,
   and `view PROJECT-123`.
 - Lists: `--q TEXT`, `--state started`, `--priority 0`, `--label NAME`,
@@ -67,16 +94,16 @@ All commands accept `--machine ID` and `--json`. Use subcommand `--help` for fla
   priority and state. Priorities: 0 none, 1 low, 2 medium, 3 high, 4 urgent.
 
 The UI puts advanced filters and creation fields in expandable sections. Use
-Task information to find identifiers, or obtain them from Bureaucat; the CLI
-has no dedicated project member/state/label discovery commands.
+Task information to find identifiers. Members, Workflows and Settings also expose
+the corresponding catalogs.
 
 ## Sorting and filtering constraints
 
 The reviewed upstream API no longer consumes the legacy scalar filters emitted
 by its CLI. The plugin therefore fetches unfiltered CLI pages and applies filters
 and sorting itself. It does not read the token or call the API directly.
-See [upstream research](UPSTREAM_FEATURES.md) for the source references and other
-Bureaucat features that are not exposed by the CLI.
+See [upstream research](UPSTREAM_FEATURES.md) for source references and
+the history of the task-list implementation.
 
 Filtered/sorted views scan at most **5,000 source tasks**, with at most four
 concurrent read subprocesses and a 45-second overall deadline. Above the cap the
@@ -103,12 +130,12 @@ Credentials remain owned by the CLI, normally in
 Responses are validated and descriptions are limited to 24,000 characters.
 Larger descriptions fail validation instead of being silently truncated. HTML
 is sanitized before rendering. Updates preserve the original description markup
-and allow empty descriptions; the upstream CLI trims descriptions on creation.
+and allow empty descriptions.
 
 Writes are not retried. After an ambiguous write failure, read the task before
-trying again. No deletion, existing-comment reads, assignment changes after
-creation, attachment operations or workflow discovery are exposed by the CLI.
-Use Bureaucat's website for those operations.
+trying again. The API catalog also exposes comment reads, task deletion, assignment changes,
+attachments metadata and workflow discovery. Uploading files requires Bureaucat.
+The plugin does not retry failed changes.
 
 ## Development and rollback
 

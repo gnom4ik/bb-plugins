@@ -1,10 +1,10 @@
 {
-  "tag": "v0.16.33",
+  "tag": "v0.16.45",
   "source": "https://github.com/bureaucatorg/bureaucat",
   "assets": {
-    "bureaucat_darwin_amd64.tar.gz": "76e3ab6a0b214907f73bae718cca03577d82fa8e0b474440355bef91f38e3f23",
-    "bureaucat_darwin_arm64.tar.gz": "3cf3a7ffddbfcbdf87161e4a5bc902a7936abdb6a265b0f5552bcfeb7de9c6e8",
-    "bureaucat_linux_amd64.tar.gz": "8f86243e64625781d36680204768395c4bb4ad3da4e29849bef5d53376bd9982",
-    "bureaucat_linux_arm64.tar.gz": "d80f7db8fbc1f73ecf3ff44746feb980f639d10e172a42f9190f3b4cab1731d2"
+    "bureaucat_darwin_amd64.tar.gz": "2bf32b13c16a09dad1b97936e497d746d1f36a2422c53cde7dd1beb9a4cb7f1c",
+    "bureaucat_darwin_arm64.tar.gz": "154aafc3dcc5e282759e8dc9bf3d790c71fbcdf6f7194e6faa5fcf76e4fd9d93",
+    "bureaucat_linux_amd64.tar.gz": "68ad0c29ce60fefc5e5751127c70a5ea404c87480e2cf9fe7f13dfa5d81ee789",
+    "bureaucat_linux_arm64.tar.gz": "7f273f0bcfaebe1efe36fc367623d4103486ce64eff8ed78865c4fb0fe03cd8f"
   }
 }

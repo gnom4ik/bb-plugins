@@ -177,15 +177,13 @@ test("creation forwards state and repeatable assignee/label flags safely", () =>
     assignees: [uuid],
     labels: [uuid],
   });
-  assert.deepEqual(args.slice(5), [
+  assert.deepEqual(args.slice(7), [
     "--state-id",
     uuid,
-    "--assignee",
+    "--assignees",
     uuid,
-    "--label",
+    "--labels",
     uuid,
-    "--",
-    "DEV",
   ]);
 });
 test("service URLs reject unsafe schemes and embedded credentials", () => {

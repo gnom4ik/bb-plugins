@@ -1,20 +1,15 @@
-Bring assigned and project tasks beside the BB thread doing the work.
+Use Bureaucat beside your BB agents.
 
-## What you get
+Browse tasks as a list or a board, read and maintain project pages, plan cycles
+and modules, inspect members and statistics, and manage saved views, workflows
+and project settings. The same workspace opens in BB navigation and thread
+panels. More exposes the full supported operation catalog.
 
-Search, filter, and sort complete task lists before pagination. Inspect task
-details, descriptions, priorities, assignees, labels, and workflow information.
-Create tasks, edit supported fields, post comments, or prepare an agent draft.
-Writes require an explicit form submission or CLI confirmation.
+Choose a project and operation. Forms show the supported fields, and each change
+requires explicit confirmation. Complex graphs use JSON fields or Bureaucat's
+visual editor. The board shows the current page, with filters and pagination.
 
-## Requirements
-
-Install and authenticate the Bureaucat CLI on the selected BB machine. Configure
-your service URL and CLI path; credentials remain CLI-owned. The optional CLI
-installer uses a pinned official release and verifies SHA-256 digests.
-
-Filtered or sorted scans are limited to 5,000 source tasks and fail explicitly
-above that limit. Default pagination does not require a complete scan. Some
-filters require a project because assigned-task responses omit fields. Features
-not exposed by the upstream CLI, including attachments and existing-comment
-reads, are not included.
+Install and authenticate the official Bureaucat CLI v0.16.45 or newer on the
+selected execution machine. Set your service URL and binary path. The installer
+pins a checksum-verified release; credentials remain owned by the CLI. Uploads
+use Bureaucat's website. Legacy filtered task scans support up to 5,000 tasks.

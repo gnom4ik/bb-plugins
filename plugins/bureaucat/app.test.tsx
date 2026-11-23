@@ -21,8 +21,9 @@ Object.assign(globalThis, {
   MutationObserver: dom.window.MutationObserver,
   IS_REACT_ACT_ENVIRONMENT: true,
 });
-const { loadPluginApp, renderSlot } =
-  await import("@get-bb/plugin-sdk/testing/app");
+const { loadPluginApp, renderSlot } = await import(
+  "@get-bb/plugin-sdk/testing/app"
+);
 const { fireEvent, waitFor } = await import("@testing-library/react");
 const { act } = await import("react");
 const task = {
@@ -345,6 +346,78 @@ test("creation form sends initial workflow state, assignees and labels only on s
     assert.equal(writes[0].stateId, uuid);
     assert.deepEqual(writes[0].assignees, [uuid]);
     assert.deepEqual(writes[0].labels, [uuid]);
+  } finally {
+    slot.lifecycle.unmount();
+  }
+});
+
+test("Bureaucat sections read project pages and require confirmation for changes", async () => {
+  const app = await loadPluginApp(() => import("./app.js"));
+  const requests: any[] = [];
+  const slot = renderSlot(
+    app.navPanels[0]!,
+    { subPath: "" },
+    {
+      rpc: {
+        connection: () => ({
+          hostId: "m1",
+          url: "https://tasks.example.com",
+          username: "alice",
+        }),
+        execute: (i: any) =>
+          i.request.action === "projects"
+            ? {
+                projects: [
+                  { id: "p1", project_key: "DEV", name: "Development" },
+                ],
+                page: 1,
+                total: 1,
+                total_pages: 1,
+              }
+            : { tasks: [], page: 1, total: 0, total_pages: 0 },
+        api: (i: any) => {
+          requests.push(i.request);
+          return {
+            data:
+              i.request.operation === "list-pages"
+                ? { pages: [{ page_number: 1, title: "Project handbook" }] }
+                : { title: "Created page" },
+          };
+        },
+      },
+    },
+  );
+  try {
+    await act(async () => {
+      fireEvent.click(
+        await slot.findByRole("button", { name: "Pages" }),
+      );
+    });
+    await slot.findByRole("heading", { name: "Project handbook" });
+    assert.equal(requests[0].operation, "list-pages");
+    await act(async () => {
+      fireEvent.change(slot.getByLabelText("Operation"), {
+        target: { value: "create-page" },
+      });
+    });
+    const submit = slot.getByRole("button", { name: "Apply change" });
+    assert.equal((submit as HTMLButtonElement).disabled, true);
+    await act(async () => {
+      fireEvent.change(slot.getByLabelText(/^Title/), {
+        target: { value: "New handbook" },
+      });
+      fireEvent.click(slot.getByRole("checkbox"));
+    });
+    assert.equal((submit as HTMLButtonElement).disabled, false);
+    await act(async () => {
+      fireEvent.click(submit);
+    });
+    await slot.findByText("Created page");
+    assert.deepEqual(requests.at(-1), {
+      operation: "create-page",
+      params: { project_key: "DEV", title: "New handbook" },
+      confirm: true,
+    });
   } finally {
     slot.lifecycle.unmount();
   }

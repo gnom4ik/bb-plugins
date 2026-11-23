@@ -1,5 +1,19 @@
 # Bureaucat feature research
 
+The v0.3.0 workspace uses official CLI v0.16.45 and its API operation catalog,
+reviewed at upstream commit `fe2ec17`. `operations.json` records its 103 supported
+operations, excluding chat upload tools. The CLI now exposes pages, saved views,
+cycles, modules, members, stats, workflows, state and label catalogs, comments,
+relationships and project settings. New operations run through `bureaucat api`;
+no direct HTTP client or credential reader was added.
+
+The legacy task list still applies bounded full-result sorting and filtering
+because of the older scalar-filter mismatch described below. New API reads use
+the service's pagination; page/per-page inputs are available where supported.
+
+The following notes describe the legacy task path and its original research.
+
+
 Reviewed upstream `main` at `9ac8469` (v0.16.34) on 2026-10-28. The installed
 CLI remains pinned to v0.16.33; the task command flags used here are supported by
 that binary as confirmed by its help output.

@@ -1,0 +1,5 @@
+operations.json contains API catalog metadata derived from Bureaucat v0.16.45,
+commit fe2ec17, internal/assistant/tools.go:
+https://github.com/bureaucatorg/bureaucat
+The upstream project distributes this material under GNU AGPL v3.
+See operations.LICENSE. The plugin invokes the separately installed official CLI.

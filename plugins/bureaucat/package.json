@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-bureaucat",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "engines": {
     "bb": ">=0.47",
@@ -8,9 +8,9 @@
   },
   "bb": {
     "name": "Bureaucat",
-    "description": "Browse, sort and filter Bureaucat tasks, manage task fields, and prepare agent drafts through bcat.",
+    "description": "Bureaucat projects, task boards, pages, cycles, modules, members, statistics and workflows beside your agents.",
     "branding": {
-      "icon": "ListTodo"
+      "icon": "PanelsTopLeft"
     },
     "server": "./server.ts",
     "app": "./app.tsx",

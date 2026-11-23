@@ -1,3 +1,4 @@
+import { sections, WorkspaceSection } from "./Workspace.js";
 import { useEffect, useState } from "react";
 import DOMPurify from "dompurify";
 import {
@@ -13,7 +14,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 const control =
   "rounded-md border border-border bg-background px-3 py-2 text-sm";
-export function TasksPage({ compact = false }: { compact?: boolean } = {}) {
+export function TasksPage({
+  compact = false,
+  board = false,
+}: { compact?: boolean; board?: boolean } = {}) {
   const rpc = useRpc<typeof rpcContract>();
   const navigate = useBbNavigate();
   const context = useBbContext();
@@ -208,7 +212,9 @@ export function TasksPage({ compact = false }: { compact?: boolean } = {}) {
       <main className="mx-auto max-w-6xl space-y-5 p-4">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-semibold">Tasks</h1>
+            <h1 className="text-xl font-semibold">
+              {board ? "Board" : "Tasks"}
+            </h1>
             <p className="text-sm text-muted-foreground">
               {connection
                 ? `${new URL(connection.url).host} · @${connection.username}`
@@ -323,6 +329,9 @@ export function TasksPage({ compact = false }: { compact?: boolean } = {}) {
                 >
                   <p className="border-b border-border p-3 text-sm">
                     {project || "Assigned to me"} · {total} tasks · Page {page}
+                    {board
+                      ? " · Board shows this page; use filters and pagination for more tasks."
+                      : ""}
                   </p>
                   {loading ? (
                     <p role="status" className="p-5">
@@ -332,6 +341,49 @@ export function TasksPage({ compact = false }: { compact?: boolean } = {}) {
                     <p className="p-5 text-sm text-muted-foreground">
                       No tasks found.
                     </p>
+                  ) : board ? (
+                    <div className="flex gap-3 overflow-x-auto p-3">
+                      {Array.from(new Set(tasks.map((t) => t.state_name))).map(
+                        (state) => {
+                          const rows = tasks.filter(
+                            (t) => t.state_name === state,
+                          );
+                          return (
+                            <section
+                              key={state}
+                              className="min-w-56 flex-1 rounded border border-border"
+                            >
+                              <h2 className="p-3 font-medium">
+                                {state} · {rows.length}
+                              </h2>
+                              {rows.map((t) => (
+                                <button
+                                  key={t.task_id}
+                                  disabled={busy}
+                                  aria-pressed={selected === t.task_id}
+                                  className={
+                                    "block w-full border-b border-border p-4 text-left hover:bg-muted " +
+                                    (selected === t.task_id ? "bg-muted" : "")
+                                  }
+                                  onClick={() => setSelected(t.task_id)}
+                                >
+                                  <p className="text-sm font-medium">
+                                    {t.title}
+                                  </p>
+                                  <p className="mt-1 text-xs text-muted-foreground">
+                                    {t.task_id} · {t.state_name} · Priority{" "}
+                                    {t.priority}
+                                    {t.assignees?.length
+                                      ? ` · ${t.assignees.map((a) => "@" + a.username).join(", ")}`
+                                      : ""}
+                                  </p>
+                                </button>
+                              ))}
+                            </section>
+                          );
+                        },
+                      )}
+                    </div>
                   ) : (
                     tasks.map((t) => (
                       <button
@@ -691,8 +743,8 @@ export function TasksPage({ compact = false }: { compact?: boolean } = {}) {
                         </Button>
                       </form>
                       <p className="text-xs text-muted-foreground">
-                        Read existing comments and manage workflow states in
-                        Bureaucat.
+                        Read existing comments in More and manage workflow
+                        states in Workflows.
                       </p>
                     </>
                   ) : (
@@ -711,37 +763,68 @@ export function TasksPage({ compact = false }: { compact?: boolean } = {}) {
     </div>
   );
 }
+function BureaucatWorkspace({ compact = false }: { compact?: boolean }) {
+  const [section, setSection] = useState<string>("Tasks");
+  return (
+    <div className="min-w-0">
+      <header className="border-b border-border p-3">
+        <h2 className="mb-2 font-semibold">Bureaucat</h2>
+        <nav aria-label="Bureaucat sections" className="flex flex-wrap gap-2">
+          {sections.map((name) => (
+            <Button
+              key={name}
+              variant={section === name ? "default" : "outline"}
+              aria-pressed={section === name}
+              onClick={() => setSection(name)}
+            >
+              {name}
+            </Button>
+          ))}
+        </nav>
+      </header>
+      {section === "Tasks" || section === "Board" ? (
+        <TasksPage
+          key={section}
+          compact={compact}
+          board={section === "Board"}
+        />
+      ) : (
+        <WorkspaceSection key={section} section={section} />
+      )}
+    </div>
+  );
+}
 function SidebarTasksPage() {
-  return <TasksPage compact />;
+  return <BureaucatWorkspace compact />;
 }
 function FullTasksPage() {
-  return <TasksPage />;
+  return <BureaucatWorkspace />;
 }
 export default definePluginApp((app) => {
   app.slots.experimental_tab({
     context: { kind: "thread" },
     availability: "action",
     id: "tasks",
-    title: "Tasks",
+    title: "Bureaucat",
     icon: "ListTodo",
     component: SidebarTasksPage,
     layout: "flush",
     run: async ({ openPanel }) => {
-      openPanel({ title: "Tasks" });
+      openPanel({ title: "Bureaucat" });
     },
   });
   app.slots.experimental_newThreadPanelAction({
     id: "tasks",
-    title: "Tasks",
+    title: "Bureaucat",
     icon: "ListTodo",
     component: SidebarTasksPage,
     run: async ({ openPanel }) => {
-      openPanel({ title: "Tasks" });
+      openPanel({ title: "Bureaucat" });
     },
   });
   app.slots.navPanel({
     id: "tasks",
-    title: "Tasks",
+    title: "Bureaucat",
     icon: "ListTodo",
     path: "tasks",
     component: FullTasksPage,

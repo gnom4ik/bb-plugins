@@ -1,3 +1,4 @@
+import { apiArgs, apiOutput, type ApiInput } from "./operations.js";
 import { execFile } from "node:child_process";
 import {
   request,
@@ -9,91 +10,70 @@ import {
 import { filterAndSort } from "./model.js";
 export function commandArgs(input: Request): string[] {
   const r = request.parse(input);
-  const paging = (p: number) => [
-    "--page",
-    String(p),
-    "--per-page",
-    String("perPage" in r ? (r.perPage ?? 30) : 30),
-  ];
-  switch (r.action) {
-    case "whoami":
-      return ["whoami"];
-    case "projects":
-      return ["projects", ...paging(r.page), "--search", r.q];
-    case "mytasks":
-      return ["mytasks", ...paging(r.page)];
-    case "tasks":
-      return [
-        "tasks",
-        ...paging(r.page),
-        "--q",
-        r.q,
-        ...(r.state ? ["--state-type", r.state] : []),
-        ...(
-          [
-            "stateId",
-            "assignedTo",
-            "createdBy",
-            "priority",
-            "fromDate",
-            "toDate",
-          ] as const
-        ).flatMap((k) =>
-          r[k] !== undefined
-            ? [
-                "--" +
-                  {
-                    stateId: "state-id",
-                    assignedTo: "assigned-to",
-                    createdBy: "created-by",
-                    priority: "priority",
-                    fromDate: "from-date",
-                    toDate: "to-date",
-                  }[k],
-                String(r[k]),
-              ]
-            : [],
-        ),
-        "--",
-        r.project,
-      ];
-    case "task":
-      return ["task", "--", r.id];
-    case "comment":
-      return ["--yes", "comment", "--", r.id, r.content];
-    case "create":
-      return [
-        "--yes",
-        "task",
-        "create",
-        "--title",
-        r.title,
-        ...(r.description !== undefined
-          ? ["--description", r.description]
-          : []),
-        ...(r.priority !== undefined ? ["--priority", String(r.priority)] : []),
-        ...(r.stateId ? ["--state-id", r.stateId] : []),
-        ...(r.assignees ?? []).flatMap((v) => ["--assignee", v]),
-        ...(r.labels ?? []).flatMap((v) => ["--label", v]),
-        "--",
-        r.project,
-      ];
-    case "update":
-      return [
-        "--yes",
-        "task",
-        "update",
-        ...(["title", "description", "stateId", "priority"] as const).flatMap(
-          (k) =>
-            r[k] !== undefined
-              ? ["--" + (k === "stateId" ? "state-id" : k), String(r[k])]
-              : [],
-        ),
-        "--",
-        r.id,
-      ];
-  }
+  const paging =
+    "page" in r
+      ? { page: r.page, per_page: "perPage" in r ? (r.perPage ?? 30) : 30 }
+      : {};
+  const identity =
+    "id" in r
+      ? {
+          project_key: r.id.slice(0, r.id.lastIndexOf("-")),
+          task_number: Number(r.id.slice(r.id.lastIndexOf("-") + 1)),
+        }
+      : {};
+  const fields = Object.fromEntries(
+    Object.entries(r).flatMap(([key, value]) =>
+      [
+        "title",
+        "description",
+        "priority",
+        "assignees",
+        "labels",
+        "stateId",
+      ].includes(key) && value !== undefined
+        ? [[key === "stateId" ? "state_id" : key, value]]
+        : [],
+    ),
+  );
+  const spec = (() => {
+    switch (r.action) {
+      case "whoami":
+        return { operation: "get-me", params: {} };
+      case "projects":
+        return {
+          operation: "list-projects",
+          params: { ...paging, search: r.q },
+        };
+      case "mytasks":
+        return { operation: "list-my-tasks", params: paging };
+      case "tasks":
+        return {
+          operation: "list-tasks",
+          params: { ...paging, project_key: r.project },
+        };
+      case "task":
+        return { operation: "get-task", params: identity };
+      case "create":
+        return {
+          operation: "create-task",
+          params: { project_key: r.project, ...fields },
+        };
+      case "update":
+        return { operation: "update-task", params: { ...identity, ...fields } };
+      case "comment":
+        return {
+          operation: "create-comment",
+          params: { ...identity, content: r.content },
+        };
+    }
+  })();
+  return apiArgs({
+    ...spec,
+    params: spec.params as ApiInput["params"],
+    confirm: ["create", "update", "comment"].includes(r.action),
+  });
 }
+
 function runCommand(
   binary: string,
   input: Request,
@@ -247,4 +227,46 @@ export async function runBcat(
   } finally {
     controller.abort();
   }
+}
+
+export async function runApi(
+  binary: string,
+  input: ApiInput,
+  baseUrl: string,
+  signal?: AbortSignal,
+) {
+  const args = apiArgs(input);
+  const url = serviceUrl.parse(baseUrl);
+  return new Promise<ReturnType<typeof apiOutput.parse>>((resolve, reject) => {
+    const child = execFile(
+      binary,
+      args,
+      {
+        signal,
+        timeout: 25000,
+        maxBuffer: 1024 * 1024,
+        env: { ...process.env, BUREAUCAT_URL: url, NO_COLOR: "1" },
+      },
+      (error, stdout) => {
+        if (error)
+          return reject(
+            new Error(
+              "Bureaucat operation failed. This feature requires CLI v0.16.45 or newer. Check your permissions and service version. Changes are not retried; read the current record before retrying.",
+            ),
+          );
+        try {
+          resolve(
+            apiOutput.parse({
+              data: stdout.trim() ? JSON.parse(stdout) : null,
+            }),
+          );
+        } catch {
+          reject(
+            new Error("Bureaucat returned an invalid or oversized response."),
+          );
+        }
+      },
+    );
+    child.stdin?.end();
+  });
 }

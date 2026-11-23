@@ -1,3 +1,4 @@
+import { apiInput, apiOutput } from "./operations.js";
 import { defineRpcContract } from "@get-bb/plugin-sdk";
 import { z } from "zod";
 export const projectKey = z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,49}$/);
@@ -172,6 +173,14 @@ export const result = z.union([
   z.object({ id: z.string(), content: text }),
 ]);
 export const hostContract = defineRpcContract({
+  api: {
+    input: z.object({
+      binary: z.string().min(1).max(4096),
+      baseUrl: serviceUrl,
+      request: apiInput,
+    }),
+    output: apiOutput,
+  },
   execute: {
     input: z.object({
       binary: z.string().min(1).max(4096),
@@ -182,6 +191,10 @@ export const hostContract = defineRpcContract({
   },
 });
 export const rpcContract = defineRpcContract({
+  api: {
+    input: z.object({ request: apiInput, hostId: z.string().optional() }),
+    output: apiOutput,
+  },
   execute: {
     input: z.object({ request, hostId: z.string().optional() }),
     output: result,

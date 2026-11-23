@@ -1,3 +1,4 @@
+import { apiInput, apiArgs, operations, type ApiInput } from "./operations.js";
 import { cliCommand, defineCli, type BbPluginApi } from "@get-bb/plugin-sdk";
 import {
   hostContract,
@@ -48,7 +49,21 @@ export default async function plugin(bb: BbPluginApi) {
       { hostId: await machine(hostId), signal, timeoutMs: 55000 },
     );
   }
+  async function api(r: ApiInput, hostId?: string, signal?: AbortSignal) {
+    apiArgs(r);
+    const config = await settings.get();
+    return host.call(
+      "api",
+      {
+        binary: config.binaryPath,
+        baseUrl: serviceUrl.parse(config.baseUrl),
+        request: apiInput.parse(r),
+      },
+      { hostId: await machine(hostId), signal, timeoutMs: 35000 },
+    );
+  }
   bb.rpc.register(rpcContract, {
+    api: (i) => api(i.request, i.hostId),
     execute: (i) => execute(i.request, i.hostId),
     connection: async () => {
       const hostId = await machine();
@@ -165,8 +180,49 @@ export default async function plugin(bb: BbPluginApi) {
   bb.cli.register(
     defineCli({
       name: "bureaucat",
-      summary: "Browse and manage Bureaucat tasks through bcat",
+      summary:
+        "Browse and manage Bureaucat projects, tasks, pages, cycles, modules and workflows",
       commands: {
+        operations: cliCommand({
+          summary: "List available API operations and their parameters",
+          options: common,
+          async run(i) {
+            return reply(operations, i.options.json);
+          },
+        }),
+        api: cliCommand({
+          summary: "Run a documented Bureaucat API operation",
+          positionals: [
+            {
+              name: "operation",
+              description: "Operation from bb bureaucat operations",
+              required: true,
+            },
+          ],
+          options: {
+            ...common,
+            params: {
+              type: "string",
+              description: "JSON parameter object",
+              default: "{}",
+            },
+            yes: { type: "boolean", description: "Apply this change" },
+          },
+          async run(i, c) {
+            return reply(
+              await api(
+                apiInput.parse({
+                  operation: i.positionals.operation,
+                  params: JSON.parse(i.options.params),
+                  confirm: !!i.options.yes,
+                }),
+                i.options.machine,
+                c.signal,
+              ),
+              i.options.json,
+            );
+          },
+        }),
         whoami: cliCommand({
           summary: "Check CLI authentication",
           options: common,

@@ -13,7 +13,17 @@ test("arguments preserve text and isolate positional values", () => {
       id: "DEV-1",
       content: "--help $(touch /tmp/no)",
     }),
-    ["--yes", "comment", "--", "DEV-1", "--help $(touch /tmp/no)"],
+    [
+      "--yes",
+      "api",
+      "create-comment",
+      "--project-key",
+      "DEV",
+      "--task-number",
+      "1",
+      "--content",
+      "--help $(touch /tmp/no)",
+    ],
   );
 });
 test("update preserves zero priority and empty description", () => {
@@ -26,14 +36,16 @@ test("update preserves zero priority and empty description", () => {
     }),
     [
       "--yes",
-      "task",
-      "update",
+      "api",
+      "update-task",
+      "--project-key",
+      "DEV",
+      "--task-number",
+      "1",
       "--description",
       "",
       "--priority",
       "0",
-      "--",
-      "DEV-1",
     ],
   );
   assert.throws(() => request.parse({ action: "update", id: "DEV-1" }));

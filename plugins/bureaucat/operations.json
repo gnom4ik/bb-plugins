@@ -1,0 +1,2798 @@
+[
+  {
+    "name": "get-me",
+    "title": "Get my profile",
+    "description": "Get the current user's profile.",
+    "write": false,
+    "params": []
+  },
+  {
+    "name": "list-my-tasks",
+    "title": "List my tasks",
+    "description": "Tasks assigned to the current user across all projects.",
+    "write": false,
+    "params": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "description": "Page number, default 1"
+      },
+      {
+        "name": "per_page",
+        "type": "integer",
+        "required": false,
+        "description": "Results per page, 1-100, default 20"
+      },
+      {
+        "name": "workspace_id",
+        "type": "string",
+        "required": false,
+        "description": "Optional workspace UUID to scope results"
+      }
+    ]
+  },
+  {
+    "name": "list-notifications",
+    "title": "List notifications",
+    "description": "The current user's notifications.",
+    "write": false,
+    "params": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "description": "Page number, default 1"
+      },
+      {
+        "name": "per_page",
+        "type": "integer",
+        "required": false,
+        "description": "Results per page, 1-100, default 20"
+      }
+    ]
+  },
+  {
+    "name": "mark-notification-read",
+    "title": "Mark notification read",
+    "description": "Mark one notification as read.",
+    "write": true,
+    "params": [
+      {
+        "name": "notification_id",
+        "type": "string",
+        "required": true,
+        "description": "Notification UUID"
+      }
+    ]
+  },
+  {
+    "name": "mark-all-notifications-read",
+    "title": "Mark all notifications read",
+    "description": "Mark all notifications as read.",
+    "write": true,
+    "params": []
+  },
+  {
+    "name": "search",
+    "title": "Search",
+    "description": "Search tasks (title, description, KEY-N), cycles and projects the user can see. Max 8 results per category.",
+    "write": false,
+    "params": [
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "description": "Search text"
+      }
+    ]
+  },
+  {
+    "name": "get-user",
+    "title": "Get user",
+    "description": "Get a user's profile by UUID.",
+    "write": false,
+    "params": [
+      {
+        "name": "user_id",
+        "type": "string",
+        "required": true,
+        "description": "User UUID (the user_id field, not a membership id)"
+      }
+    ]
+  },
+  {
+    "name": "get-user-activity",
+    "title": "Get user activity",
+    "description": "Recent activity performed by a user.",
+    "write": false,
+    "params": [
+      {
+        "name": "user_id",
+        "type": "string",
+        "required": true,
+        "description": "User UUID (the user_id field, not a membership id)"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "description": "Page number, default 1"
+      },
+      {
+        "name": "per_page",
+        "type": "integer",
+        "required": false,
+        "description": "Results per page, 1-100, default 20"
+      }
+    ]
+  },
+  {
+    "name": "list-active-cycles",
+    "title": "List active cycles",
+    "description": "Cycles running today across the user's projects.",
+    "write": false,
+    "params": []
+  },
+  {
+    "name": "list-active-modules",
+    "title": "List active modules",
+    "description": "In-progress modules across the user's projects.",
+    "write": false,
+    "params": []
+  },
+  {
+    "name": "list-workspaces",
+    "title": "List workspaces",
+    "description": "Workspaces the user belongs to.",
+    "write": false,
+    "params": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "description": "Page number, default 1"
+      },
+      {
+        "name": "per_page",
+        "type": "integer",
+        "required": false,
+        "description": "Results per page, 1-100, default 20"
+      },
+      {
+        "name": "search",
+        "type": "string",
+        "required": false,
+        "description": "Case-insensitive title search"
+      }
+    ]
+  },
+  {
+    "name": "get-workspace",
+    "title": "Get workspace",
+    "description": "Get a workspace by key.",
+    "write": false,
+    "params": [
+      {
+        "name": "workspace_key",
+        "type": "string",
+        "required": true,
+        "description": "Workspace key"
+      }
+    ]
+  },
+  {
+    "name": "list-workspace-members",
+    "title": "List workspace members",
+    "description": "Members of a workspace (use user_id for user UUIDs).",
+    "write": false,
+    "params": [
+      {
+        "name": "workspace_key",
+        "type": "string",
+        "required": true,
+        "description": "Workspace key"
+      }
+    ]
+  },
+  {
+    "name": "list-projects",
+    "title": "List projects",
+    "description": "Projects the user can access.",
+    "write": false,
+    "params": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "description": "Page number, default 1"
+      },
+      {
+        "name": "per_page",
+        "type": "integer",
+        "required": false,
+        "description": "Results per page, 1-100, default 20"
+      },
+      {
+        "name": "search",
+        "type": "string",
+        "required": false,
+        "description": "Case-insensitive title search"
+      },
+      {
+        "name": "workspace_id",
+        "type": "string",
+        "required": false,
+        "description": "Optional workspace UUID"
+      }
+    ]
+  },
+  {
+    "name": "get-project",
+    "title": "Get project",
+    "description": "Get a project, including the user's role in it.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      }
+    ]
+  },
+  {
+    "name": "get-project-stats",
+    "title": "Get project stats",
+    "description": "Task counts, state buckets and per-member load for a project.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      }
+    ]
+  },
+  {
+    "name": "create-project",
+    "title": "Create project",
+    "description": "Create a project with default states.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "2-10 chars, A-Z/0-9"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "Project name"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Description"
+      },
+      {
+        "name": "workspace_id",
+        "type": "string",
+        "required": true,
+        "description": "Workspace UUID"
+      }
+    ]
+  },
+  {
+    "name": "update-project",
+    "title": "Update project",
+    "description": "Update project name/description (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "New name"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "New description"
+      }
+    ]
+  },
+  {
+    "name": "delete-project",
+    "title": "Delete project",
+    "description": "Delete a project (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      }
+    ]
+  },
+  {
+    "name": "list-project-members",
+    "title": "List project members",
+    "description": "Members and roles of a project. Use user_id for user UUIDs.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      }
+    ]
+  },
+  {
+    "name": "search-users-for-project",
+    "title": "Search users",
+    "description": "Search the user directory to add to a project (project admin).",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "q",
+        "type": "string",
+        "required": true,
+        "description": "Name, username or email"
+      }
+    ]
+  },
+  {
+    "name": "add-project-member",
+    "title": "Add project member",
+    "description": "Add a user to a project (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "required": true,
+        "description": "User UUID"
+      },
+      {
+        "name": "role",
+        "type": "string",
+        "required": true,
+        "description": "Role",
+        "enum": [
+          "guest",
+          "member",
+          "admin"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "update-project-member-role",
+    "title": "Change member role",
+    "description": "Change a member's project role (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "required": true,
+        "description": "User UUID (the user_id field, not a membership id)"
+      },
+      {
+        "name": "role",
+        "type": "string",
+        "required": true,
+        "description": "Role",
+        "enum": [
+          "guest",
+          "member",
+          "admin"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "remove-project-member",
+    "title": "Remove project member",
+    "description": "Remove a user from a project (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "required": true,
+        "description": "User UUID (the user_id field, not a membership id)"
+      }
+    ]
+  },
+  {
+    "name": "list-states",
+    "title": "List states",
+    "description": "Workflow states of a project.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      }
+    ]
+  },
+  {
+    "name": "create-state",
+    "title": "Create state",
+    "description": "Create a workflow state (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "State name"
+      },
+      {
+        "name": "state_type",
+        "type": "string",
+        "required": true,
+        "description": "State type",
+        "enum": [
+          "backlog",
+          "unstarted",
+          "started",
+          "completed",
+          "cancelled"
+        ]
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "description": "Hex colour, e.g. #3B82F6"
+      },
+      {
+        "name": "position",
+        "type": "integer",
+        "required": false,
+        "description": "Sort position"
+      }
+    ]
+  },
+  {
+    "name": "update-state",
+    "title": "Update state",
+    "description": "Rename/recolour/reorder a state (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "state_id",
+        "type": "string",
+        "required": true,
+        "description": "State UUID"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "Name"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "description": "Hex colour, e.g. #3B82F6"
+      },
+      {
+        "name": "position",
+        "type": "integer",
+        "required": false,
+        "description": "Sort position"
+      }
+    ]
+  },
+  {
+    "name": "set-default-state",
+    "title": "Set default state",
+    "description": "Make a state the default for new tasks (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "state_id",
+        "type": "string",
+        "required": true,
+        "description": "State UUID"
+      }
+    ]
+  },
+  {
+    "name": "delete-state",
+    "title": "Delete state",
+    "description": "Delete an unused, non-default state (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "state_id",
+        "type": "string",
+        "required": true,
+        "description": "State UUID"
+      }
+    ]
+  },
+  {
+    "name": "get-workflow",
+    "title": "Get workflow",
+    "description": "Get a project's workflow: whether it is configured/enabled, states (entry flag, on-enter assignee actions) and allowed transitions with their movers.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      }
+    ]
+  },
+  {
+    "name": "save-workflow",
+    "title": "Save workflow",
+    "description": "Replace a project's whole workflow graph (project admin); enforcement on/off is unchanged. Call get_workflow first and send the full edited graph, keeping pos_x/pos_y of existing states.\nOnly states listed take part; at least one must have is_entry (tasks can only be created in entry states). Transitions are an allowlist; a state with no outgoing transition is terminal.\nMovers: allow_assignees, allow_creator and mover_ids together limit who may make a transition; all unset means any member. Project admins bypass all checks. All user UUIDs must be project members.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "states",
+        "type": "object[]",
+        "required": true,
+        "description": "Each {\"state_id\": uuid, \"is_entry\": bool, \"pos_x\": number, \"pos_y\": number, \"add_assignees\": [user uuid] (added on enter), \"remove_assignees\": [user uuid] (removed on enter)}"
+      },
+      {
+        "name": "transitions",
+        "type": "object[]",
+        "required": true,
+        "description": "Each {\"from_state_id\": uuid, \"to_state_id\": uuid, \"allow_assignees\": bool, \"allow_creator\": bool, \"mover_ids\": [user uuid]}"
+      }
+    ]
+  },
+  {
+    "name": "set-workflow-enabled",
+    "title": "Enable/disable workflow",
+    "description": "Turn workflow enforcement on or off, keeping the configuration (project admin). A workflow must be saved before enabling.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "required": true,
+        "description": "true to enforce the workflow"
+      }
+    ]
+  },
+  {
+    "name": "list-labels",
+    "title": "List labels",
+    "description": "Labels of a project.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      }
+    ]
+  },
+  {
+    "name": "create-label",
+    "title": "Create label",
+    "description": "Create a project label.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "Label name"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "description": "Hex colour, e.g. #3B82F6"
+      }
+    ]
+  },
+  {
+    "name": "update-label",
+    "title": "Update label",
+    "description": "Rename/recolour a label (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "label_id",
+        "type": "string",
+        "required": true,
+        "description": "Label UUID"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "Name"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false,
+        "description": "Hex colour, e.g. #3B82F6"
+      }
+    ]
+  },
+  {
+    "name": "delete-label",
+    "title": "Delete label",
+    "description": "Delete a label (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "label_id",
+        "type": "string",
+        "required": true,
+        "description": "Label UUID"
+      }
+    ]
+  },
+  {
+    "name": "list-templates",
+    "title": "List templates",
+    "description": "Task templates of a project.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      }
+    ]
+  },
+  {
+    "name": "create-template",
+    "title": "Create template",
+    "description": "Create a task template (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "Template name"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "Default task title"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Default task description (markdown)"
+      }
+    ]
+  },
+  {
+    "name": "update-template",
+    "title": "Update template",
+    "description": "Update a task template (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "template_id",
+        "type": "string",
+        "required": true,
+        "description": "Template UUID"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "Name"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "Title"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Description"
+      }
+    ]
+  },
+  {
+    "name": "delete-template",
+    "title": "Delete template",
+    "description": "Delete a task template (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "template_id",
+        "type": "string",
+        "required": true,
+        "description": "Template UUID"
+      }
+    ]
+  },
+  {
+    "name": "list-pages",
+    "title": "List pages",
+    "description": "Wiki pages of a project (without content).",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "q",
+        "type": "string",
+        "required": false,
+        "description": "Search title and content"
+      }
+    ]
+  },
+  {
+    "name": "get-page",
+    "title": "Get page",
+    "description": "Get a page with its markdown content.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "page_number",
+        "type": "integer",
+        "required": true,
+        "description": "Page number"
+      }
+    ]
+  },
+  {
+    "name": "create-page",
+    "title": "Create page",
+    "description": "Create a wiki page.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "Title"
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "required": false,
+        "description": "Markdown content"
+      }
+    ]
+  },
+  {
+    "name": "update-page",
+    "title": "Update page",
+    "description": "Update a wiki page.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "page_number",
+        "type": "integer",
+        "required": true,
+        "description": "Page number"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "Title"
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "required": false,
+        "description": "Markdown content (replaces existing)"
+      }
+    ]
+  },
+  {
+    "name": "delete-page",
+    "title": "Delete page",
+    "description": "Delete a wiki page.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "page_number",
+        "type": "integer",
+        "required": true,
+        "description": "Page number"
+      }
+    ]
+  },
+  {
+    "name": "list-views",
+    "title": "List views",
+    "description": "Saved task views (user's private + shared).",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      }
+    ]
+  },
+  {
+    "name": "get-view",
+    "title": "Get view",
+    "description": "Get a saved view by slug.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "slug",
+        "type": "string",
+        "required": true,
+        "description": "View slug"
+      }
+    ]
+  },
+  {
+    "name": "create-view",
+    "title": "Create view",
+    "description": "Create a saved task view.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "View name"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Description"
+      },
+      {
+        "name": "visibility",
+        "type": "string",
+        "required": false,
+        "description": "Default private",
+        "enum": [
+          "private",
+          "shared"
+        ]
+      },
+      {
+        "name": "filter_tree",
+        "type": "object",
+        "required": false,
+        "description": "Optional FilterTree object; all children are ANDed: {\"children\":[{\"predicate\":{\"field\":F,\"op\":OP,\"value\":V}}]}.\nFields/ops: search contains(str, also matches KEY-12); title contains|not_contains|is|is_not(str), is_empty|is_set; description contains|not_contains, is_empty|is_set;\nstate in|not_in(state uuids); state_type in|not_in(backlog|unstarted|started|completed|cancelled); priority in|not_in(int[]), gte|lte(int);\ncreated_by in|not_in(uuids or \"@me\"), is_me|is_not_me; assignees has_any|has_none|has_all(uuids or \"@me\"), is_empty|is_set; labels has_any|has_none|has_all(label uuids), is_empty|is_set;\nstart_date|due_date before|after(anchor), between({\"from\":a,\"to\":a}), is_empty|is_set; due_date overdue; created_at|updated_at before|after|between; comment_count eq|ne|gt|gte|lt|lte(int);\nattachments|comment_attachments is_set|is_empty (files on the task itself / on its comments).\nAnchors: YYYY-MM-DD or today, yesterday, tomorrow, this_week, last_week, next_week, this_month, last_month, next_month, last_7_days, last_30_days, last_90_days."
+      },
+      {
+        "name": "group_by",
+        "type": "string",
+        "required": false,
+        "description": "Grouping",
+        "enum": [
+          "state",
+          "state_type",
+          "priority",
+          "assignee",
+          "label",
+          "due_bucket",
+          "start_bucket",
+          "created_bucket",
+          "updated_bucket"
+        ]
+      },
+      {
+        "name": "sort_by",
+        "type": "string",
+        "required": false,
+        "description": "Sort field",
+        "enum": [
+          "created_at",
+          "updated_at",
+          "priority",
+          "due_date",
+          "start_date",
+          "title"
+        ]
+      },
+      {
+        "name": "sort_dir",
+        "type": "string",
+        "required": false,
+        "description": "Sort direction",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
+      {
+        "name": "default_tab",
+        "type": "string",
+        "required": false,
+        "description": "Default tab",
+        "enum": [
+          "tasks",
+          "board"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "update-view",
+    "title": "Update view",
+    "description": "Update a saved view (owner, or project admin for shared views).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "slug",
+        "type": "string",
+        "required": true,
+        "description": "View slug"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "Name"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Description"
+      },
+      {
+        "name": "visibility",
+        "type": "string",
+        "required": false,
+        "description": "Owner only",
+        "enum": [
+          "private",
+          "shared"
+        ]
+      },
+      {
+        "name": "filter_tree",
+        "type": "object",
+        "required": false,
+        "description": "Optional FilterTree object; all children are ANDed: {\"children\":[{\"predicate\":{\"field\":F,\"op\":OP,\"value\":V}}]}.\nFields/ops: search contains(str, also matches KEY-12); title contains|not_contains|is|is_not(str), is_empty|is_set; description contains|not_contains, is_empty|is_set;\nstate in|not_in(state uuids); state_type in|not_in(backlog|unstarted|started|completed|cancelled); priority in|not_in(int[]), gte|lte(int);\ncreated_by in|not_in(uuids or \"@me\"), is_me|is_not_me; assignees has_any|has_none|has_all(uuids or \"@me\"), is_empty|is_set; labels has_any|has_none|has_all(label uuids), is_empty|is_set;\nstart_date|due_date before|after(anchor), between({\"from\":a,\"to\":a}), is_empty|is_set; due_date overdue; created_at|updated_at before|after|between; comment_count eq|ne|gt|gte|lt|lte(int);\nattachments|comment_attachments is_set|is_empty (files on the task itself / on its comments).\nAnchors: YYYY-MM-DD or today, yesterday, tomorrow, this_week, last_week, next_week, this_month, last_month, next_month, last_7_days, last_30_days, last_90_days."
+      },
+      {
+        "name": "group_by",
+        "type": "string",
+        "required": false,
+        "description": "Grouping",
+        "enum": [
+          "state",
+          "state_type",
+          "priority",
+          "assignee",
+          "label",
+          "due_bucket",
+          "start_bucket",
+          "created_bucket",
+          "updated_bucket"
+        ]
+      },
+      {
+        "name": "sort_by",
+        "type": "string",
+        "required": false,
+        "description": "Sort field",
+        "enum": [
+          "created_at",
+          "updated_at",
+          "priority",
+          "due_date",
+          "start_date",
+          "title"
+        ]
+      },
+      {
+        "name": "sort_dir",
+        "type": "string",
+        "required": false,
+        "description": "Sort direction",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
+      {
+        "name": "default_tab",
+        "type": "string",
+        "required": false,
+        "description": "Default tab",
+        "enum": [
+          "tasks",
+          "board"
+        ]
+      },
+      {
+        "name": "position",
+        "type": "integer",
+        "required": false,
+        "description": "Sort position"
+      }
+    ]
+  },
+  {
+    "name": "delete-view",
+    "title": "Delete view",
+    "description": "Delete a saved view.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "slug",
+        "type": "string",
+        "required": true,
+        "description": "View slug"
+      }
+    ]
+  },
+  {
+    "name": "list-cycles",
+    "title": "List cycles",
+    "description": "Cycles (sprints) of a project with progress.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "description": "Page number, default 1"
+      },
+      {
+        "name": "per_page",
+        "type": "integer",
+        "required": false,
+        "description": "Results per page, 1-100, default 20"
+      }
+    ]
+  },
+  {
+    "name": "list-all-cycles",
+    "title": "List all cycles",
+    "description": "All cycles of a project, unpaginated (id, title, dates, status).",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      }
+    ]
+  },
+  {
+    "name": "get-cycle",
+    "title": "Get cycle",
+    "description": "Get a cycle.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "cycle_id",
+        "type": "string",
+        "required": true,
+        "description": "Cycle UUID"
+      }
+    ]
+  },
+  {
+    "name": "list-cycle-tasks",
+    "title": "List cycle tasks",
+    "description": "Tasks in a cycle.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "cycle_id",
+        "type": "string",
+        "required": true,
+        "description": "Cycle UUID"
+      },
+      {
+        "name": "assignee",
+        "type": "string",
+        "required": false,
+        "description": "Filter by assignee user UUID"
+      }
+    ]
+  },
+  {
+    "name": "get-cycle-metrics",
+    "title": "Get cycle metrics",
+    "description": "Progress breakdown of a cycle.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "cycle_id",
+        "type": "string",
+        "required": true,
+        "description": "Cycle UUID"
+      }
+    ]
+  },
+  {
+    "name": "list-tasks-without-cycle",
+    "title": "List tasks without cycle",
+    "description": "Project tasks not in any cycle.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "Max results, 1-200, default 50"
+      },
+      {
+        "name": "search",
+        "type": "string",
+        "required": false,
+        "description": "Case-insensitive title search"
+      }
+    ]
+  },
+  {
+    "name": "create-cycle",
+    "title": "Create cycle",
+    "description": "Create a cycle; dates must not overlap other cycles (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "Title"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Description"
+      },
+      {
+        "name": "start_date",
+        "type": "string",
+        "required": true,
+        "description": "YYYY-MM-DD"
+      },
+      {
+        "name": "end_date",
+        "type": "string",
+        "required": true,
+        "description": "YYYY-MM-DD"
+      }
+    ]
+  },
+  {
+    "name": "update-cycle",
+    "title": "Update cycle",
+    "description": "Update a cycle (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "cycle_id",
+        "type": "string",
+        "required": true,
+        "description": "Cycle UUID"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "Title"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Description"
+      },
+      {
+        "name": "start_date",
+        "type": "string",
+        "required": false,
+        "description": "YYYY-MM-DD"
+      },
+      {
+        "name": "end_date",
+        "type": "string",
+        "required": false,
+        "description": "YYYY-MM-DD"
+      }
+    ]
+  },
+  {
+    "name": "delete-cycle",
+    "title": "Delete cycle",
+    "description": "Delete a cycle (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "cycle_id",
+        "type": "string",
+        "required": true,
+        "description": "Cycle UUID"
+      }
+    ]
+  },
+  {
+    "name": "add-cycle-tasks",
+    "title": "Add tasks to cycle",
+    "description": "Add tasks to a cycle; a task can be in only one cycle (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "cycle_id",
+        "type": "string",
+        "required": true,
+        "description": "Cycle UUID"
+      },
+      {
+        "name": "task_ids",
+        "type": "string[]",
+        "required": true,
+        "description": "Task UUIDs (the id field of a task, not task numbers)"
+      }
+    ]
+  },
+  {
+    "name": "remove-cycle-task",
+    "title": "Remove task from cycle",
+    "description": "Remove a task from a cycle (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "cycle_id",
+        "type": "string",
+        "required": true,
+        "description": "Cycle UUID"
+      },
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "Task UUID"
+      }
+    ]
+  },
+  {
+    "name": "list-modules",
+    "title": "List modules",
+    "description": "Modules of a project.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "description": "Page number, default 1"
+      },
+      {
+        "name": "per_page",
+        "type": "integer",
+        "required": false,
+        "description": "Results per page, 1-100, default 20"
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "required": false,
+        "description": "Status filter",
+        "enum": [
+          "backlog",
+          "planned",
+          "in_progress",
+          "paused",
+          "completed",
+          "cancelled"
+        ]
+      },
+      {
+        "name": "lead_id",
+        "type": "string",
+        "required": false,
+        "description": "Lead user UUID"
+      },
+      {
+        "name": "sort_by",
+        "type": "string",
+        "required": false,
+        "description": "Sort field",
+        "enum": [
+          "created_at",
+          "end_date",
+          "progress"
+        ]
+      },
+      {
+        "name": "sort_dir",
+        "type": "string",
+        "required": false,
+        "description": "Sort direction",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "get-module",
+    "title": "Get module",
+    "description": "Get a module.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "module_id",
+        "type": "string",
+        "required": true,
+        "description": "Module UUID"
+      }
+    ]
+  },
+  {
+    "name": "list-module-tasks",
+    "title": "List module tasks",
+    "description": "Tasks in a module.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "module_id",
+        "type": "string",
+        "required": true,
+        "description": "Module UUID"
+      },
+      {
+        "name": "assignee",
+        "type": "string",
+        "required": false,
+        "description": "Filter by assignee user UUID"
+      }
+    ]
+  },
+  {
+    "name": "list-module-members",
+    "title": "List module members",
+    "description": "Members of a module.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "module_id",
+        "type": "string",
+        "required": true,
+        "description": "Module UUID"
+      }
+    ]
+  },
+  {
+    "name": "get-module-metrics",
+    "title": "Get module metrics",
+    "description": "Progress breakdown of a module.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "module_id",
+        "type": "string",
+        "required": true,
+        "description": "Module UUID"
+      }
+    ]
+  },
+  {
+    "name": "list-tasks-not-in-module",
+    "title": "List tasks not in module",
+    "description": "Project tasks not in the given module.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "module_id",
+        "type": "string",
+        "required": true,
+        "description": "Module UUID"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "Max results, 1-200, default 50"
+      },
+      {
+        "name": "search",
+        "type": "string",
+        "required": false,
+        "description": "Case-insensitive title search"
+      }
+    ]
+  },
+  {
+    "name": "create-module",
+    "title": "Create module",
+    "description": "Create a module (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "Title"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Description"
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "required": false,
+        "description": "Default backlog",
+        "enum": [
+          "backlog",
+          "planned",
+          "in_progress",
+          "paused",
+          "completed",
+          "cancelled"
+        ]
+      },
+      {
+        "name": "start_date",
+        "type": "string",
+        "required": false,
+        "description": "YYYY-MM-DD"
+      },
+      {
+        "name": "end_date",
+        "type": "string",
+        "required": false,
+        "description": "YYYY-MM-DD"
+      },
+      {
+        "name": "lead_id",
+        "type": "string",
+        "required": false,
+        "description": "Lead user UUID (project member)"
+      },
+      {
+        "name": "member_ids",
+        "type": "string[]",
+        "required": false,
+        "description": "Member user UUIDs (project members)"
+      }
+    ]
+  },
+  {
+    "name": "update-module",
+    "title": "Update module",
+    "description": "Update a module (project admin). Use clear_* flags to unset dates or lead.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "module_id",
+        "type": "string",
+        "required": true,
+        "description": "Module UUID"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "Title"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Description"
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "required": false,
+        "description": "Status",
+        "enum": [
+          "backlog",
+          "planned",
+          "in_progress",
+          "paused",
+          "completed",
+          "cancelled"
+        ]
+      },
+      {
+        "name": "start_date",
+        "type": "string",
+        "required": false,
+        "description": "YYYY-MM-DD"
+      },
+      {
+        "name": "end_date",
+        "type": "string",
+        "required": false,
+        "description": "YYYY-MM-DD"
+      },
+      {
+        "name": "lead_id",
+        "type": "string",
+        "required": false,
+        "description": "Lead user UUID"
+      },
+      {
+        "name": "clear_start_date",
+        "type": "boolean",
+        "required": false,
+        "description": "Unset start date"
+      },
+      {
+        "name": "clear_end_date",
+        "type": "boolean",
+        "required": false,
+        "description": "Unset end date"
+      },
+      {
+        "name": "clear_lead",
+        "type": "boolean",
+        "required": false,
+        "description": "Unset lead"
+      }
+    ]
+  },
+  {
+    "name": "delete-module",
+    "title": "Delete module",
+    "description": "Delete a module (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "module_id",
+        "type": "string",
+        "required": true,
+        "description": "Module UUID"
+      }
+    ]
+  },
+  {
+    "name": "duplicate-module",
+    "title": "Duplicate module",
+    "description": "Copy a module (description, lead, members) with optional tasks (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "module_id",
+        "type": "string",
+        "required": true,
+        "description": "Module UUID"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "New title"
+      },
+      {
+        "name": "start_date",
+        "type": "string",
+        "required": false,
+        "description": "YYYY-MM-DD"
+      },
+      {
+        "name": "end_date",
+        "type": "string",
+        "required": false,
+        "description": "YYYY-MM-DD"
+      },
+      {
+        "name": "task_ids",
+        "type": "string[]",
+        "required": false,
+        "description": "Task UUIDs to link to the copy"
+      }
+    ]
+  },
+  {
+    "name": "add-module-tasks",
+    "title": "Add tasks to module",
+    "description": "Add tasks to a module (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "module_id",
+        "type": "string",
+        "required": true,
+        "description": "Module UUID"
+      },
+      {
+        "name": "task_ids",
+        "type": "string[]",
+        "required": true,
+        "description": "Task UUIDs (the id field of a task, not task numbers)"
+      }
+    ]
+  },
+  {
+    "name": "remove-module-task",
+    "title": "Remove task from module",
+    "description": "Remove a task from a module (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "module_id",
+        "type": "string",
+        "required": true,
+        "description": "Module UUID"
+      },
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "Task UUID"
+      }
+    ]
+  },
+  {
+    "name": "add-module-member",
+    "title": "Add module member",
+    "description": "Add a project member to a module (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "module_id",
+        "type": "string",
+        "required": true,
+        "description": "Module UUID"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "required": true,
+        "description": "User UUID"
+      }
+    ]
+  },
+  {
+    "name": "remove-module-member",
+    "title": "Remove module member",
+    "description": "Remove a member from a module (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "module_id",
+        "type": "string",
+        "required": true,
+        "description": "Module UUID"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "required": true,
+        "description": "User UUID (the user_id field, not a membership id)"
+      }
+    ]
+  },
+  {
+    "name": "list-tasks",
+    "title": "List tasks",
+    "description": "List top-level tasks of a project (subtasks excluded) with optional filters.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "description": "Page number, default 1"
+      },
+      {
+        "name": "per_page",
+        "type": "integer",
+        "required": false,
+        "description": "Results per page, 1-100, default 20"
+      },
+      {
+        "name": "sort_by",
+        "type": "string",
+        "required": false,
+        "description": "Sort field",
+        "enum": [
+          "created_at",
+          "updated_at",
+          "priority",
+          "due_date",
+          "start_date",
+          "title"
+        ]
+      },
+      {
+        "name": "sort_dir",
+        "type": "string",
+        "required": false,
+        "description": "Sort direction",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
+      {
+        "name": "filter",
+        "type": "object",
+        "required": false,
+        "description": "Optional FilterTree object; all children are ANDed: {\"children\":[{\"predicate\":{\"field\":F,\"op\":OP,\"value\":V}}]}.\nFields/ops: search contains(str, also matches KEY-12); title contains|not_contains|is|is_not(str), is_empty|is_set; description contains|not_contains, is_empty|is_set;\nstate in|not_in(state uuids); state_type in|not_in(backlog|unstarted|started|completed|cancelled); priority in|not_in(int[]), gte|lte(int);\ncreated_by in|not_in(uuids or \"@me\"), is_me|is_not_me; assignees has_any|has_none|has_all(uuids or \"@me\"), is_empty|is_set; labels has_any|has_none|has_all(label uuids), is_empty|is_set;\nstart_date|due_date before|after(anchor), between({\"from\":a,\"to\":a}), is_empty|is_set; due_date overdue; created_at|updated_at before|after|between; comment_count eq|ne|gt|gte|lt|lte(int);\nattachments|comment_attachments is_set|is_empty (files on the task itself / on its comments).\nAnchors: YYYY-MM-DD or today, yesterday, tomorrow, this_week, last_week, next_week, this_month, last_month, next_month, last_7_days, last_30_days, last_90_days."
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "required": false,
+        "description": "Saved view slug to apply when no filter is given"
+      }
+    ]
+  },
+  {
+    "name": "get-task",
+    "title": "Get task",
+    "description": "Get full task details: state, assignees, labels, parent, cycle, modules, followers.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      }
+    ]
+  },
+  {
+    "name": "create-task",
+    "title": "Create task",
+    "description": "Create a task, or a subtask when parent_task_number is set.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "Title"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Markdown. Mention users as [@Display Name](/profile/<user-uuid>)"
+      },
+      {
+        "name": "state_id",
+        "type": "string",
+        "required": false,
+        "description": "State UUID; default state if omitted"
+      },
+      {
+        "name": "priority",
+        "type": "integer",
+        "required": false,
+        "description": "0 none, 1 low, 2 medium, 3 high, 4 urgent"
+      },
+      {
+        "name": "start_date",
+        "type": "string",
+        "required": false,
+        "description": "RFC3339, e.g. 2026-10-16T00:00:00Z"
+      },
+      {
+        "name": "due_date",
+        "type": "string",
+        "required": false,
+        "description": "RFC3339, not before start_date"
+      },
+      {
+        "name": "assignees",
+        "type": "string[]",
+        "required": false,
+        "description": "Assignee user UUIDs"
+      },
+      {
+        "name": "labels",
+        "type": "string[]",
+        "required": false,
+        "description": "Label UUIDs"
+      },
+      {
+        "name": "parent_task_number",
+        "type": "integer",
+        "required": false,
+        "description": "Parent task number (must be top-level) to create a subtask"
+      }
+    ]
+  },
+  {
+    "name": "update-task",
+    "title": "Update task",
+    "description": "Update task fields. Assignees, labels, parent, cycle and modules have their own tools.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "Title"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Markdown (replaces existing)"
+      },
+      {
+        "name": "state_id",
+        "type": "string",
+        "required": false,
+        "description": "State UUID; the project workflow may reject the transition"
+      },
+      {
+        "name": "priority",
+        "type": "integer",
+        "required": false,
+        "description": "0 none, 1 low, 2 medium, 3 high, 4 urgent"
+      },
+      {
+        "name": "start_date",
+        "type": "string|null",
+        "required": false,
+        "description": "RFC3339 to set, null to clear"
+      },
+      {
+        "name": "due_date",
+        "type": "string|null",
+        "required": false,
+        "description": "RFC3339 to set, null to clear"
+      }
+    ]
+  },
+  {
+    "name": "delete-task",
+    "title": "Delete task",
+    "description": "Delete a task and its subtasks (creator or project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      }
+    ]
+  },
+  {
+    "name": "delete-tasks",
+    "title": "Delete tasks",
+    "description": "Bulk delete tasks by number (project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_numbers",
+        "type": "integer[]",
+        "required": true,
+        "description": "Task numbers"
+      }
+    ]
+  },
+  {
+    "name": "move-task",
+    "title": "Move task",
+    "description": "Move a top-level task (with subtasks) to another project; states/labels remapped by name, cycle/module links dropped.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "target_project_key",
+        "type": "string",
+        "required": true,
+        "description": "Destination project key"
+      }
+    ]
+  },
+  {
+    "name": "move-tasks",
+    "title": "Move tasks",
+    "description": "Bulk move top-level tasks to another project.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "target_project_key",
+        "type": "string",
+        "required": true,
+        "description": "Destination project key"
+      },
+      {
+        "name": "task_numbers",
+        "type": "integer[]",
+        "required": true,
+        "description": "Task numbers"
+      }
+    ]
+  },
+  {
+    "name": "add-assignee",
+    "title": "Assign user",
+    "description": "Assign a user to a task.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "required": true,
+        "description": "User UUID"
+      }
+    ]
+  },
+  {
+    "name": "remove-assignee",
+    "title": "Unassign user",
+    "description": "Remove an assignee from a task.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "required": true,
+        "description": "User UUID (the user_id field, not a membership id)"
+      }
+    ]
+  },
+  {
+    "name": "add-task-label",
+    "title": "Add label to task",
+    "description": "Add a label to a task.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "label_id",
+        "type": "string",
+        "required": true,
+        "description": "Label UUID"
+      }
+    ]
+  },
+  {
+    "name": "remove-task-label",
+    "title": "Remove label from task",
+    "description": "Remove a label from a task.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "label_id",
+        "type": "string",
+        "required": true,
+        "description": "Label UUID"
+      }
+    ]
+  },
+  {
+    "name": "follow-task",
+    "title": "Follow task",
+    "description": "Follow a task to get its notifications.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      }
+    ]
+  },
+  {
+    "name": "unfollow-task",
+    "title": "Unfollow task",
+    "description": "Stop following a task.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      }
+    ]
+  },
+  {
+    "name": "list-subtasks",
+    "title": "List subtasks",
+    "description": "Subtasks of a task.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      }
+    ]
+  },
+  {
+    "name": "list-subtask-candidates",
+    "title": "List subtask candidates",
+    "description": "Tasks that can be attached as subtasks.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "Max results, 1-200, default 50"
+      },
+      {
+        "name": "search",
+        "type": "string",
+        "required": false,
+        "description": "Case-insensitive title search"
+      }
+    ]
+  },
+  {
+    "name": "attach-subtasks",
+    "title": "Attach subtasks",
+    "description": "Make tasks subtasks of this top-level task (also re-parents).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "task_ids",
+        "type": "string[]",
+        "required": true,
+        "description": "Task UUIDs (the id field of a task, not task numbers)"
+      }
+    ]
+  },
+  {
+    "name": "detach-subtask",
+    "title": "Detach subtask",
+    "description": "Make a subtask top-level again.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "Subtask UUID"
+      }
+    ]
+  },
+  {
+    "name": "list-blockers",
+    "title": "List blockers",
+    "description": "Tasks blocking this task and tasks it blocks.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      }
+    ]
+  },
+  {
+    "name": "list-blocker-candidates",
+    "title": "List blocker candidates",
+    "description": "Tasks that can be linked as blockers.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "Max results, 1-200, default 50"
+      },
+      {
+        "name": "search",
+        "type": "string",
+        "required": false,
+        "description": "Case-insensitive title search"
+      }
+    ]
+  },
+  {
+    "name": "add-blockers",
+    "title": "Add blockers",
+    "description": "Link blocker relations within the same project; no cycles allowed.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "task_ids",
+        "type": "string[]",
+        "required": true,
+        "description": "Task UUIDs (the id field of a task, not task numbers)"
+      },
+      {
+        "name": "relation",
+        "type": "string",
+        "required": true,
+        "description": "blocked_by: listed tasks block this task; blocking: this task blocks listed tasks",
+        "enum": [
+          "blocked_by",
+          "blocking"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "remove-blocker",
+    "title": "Remove blocker",
+    "description": "Remove a blocker link in either direction.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "Other task UUID"
+      }
+    ]
+  },
+  {
+    "name": "list-task-attachments",
+    "title": "List task attachments",
+    "description": "Files attached to a task.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      }
+    ]
+  },
+  {
+    "name": "list-comments",
+    "title": "List comments",
+    "description": "Comments on a task.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      }
+    ]
+  },
+  {
+    "name": "create-comment",
+    "title": "Add comment",
+    "description": "Comment on a task.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "required": true,
+        "description": "Markdown. Mention users as [@Display Name](/profile/<user-uuid>)"
+      }
+    ]
+  },
+  {
+    "name": "update-comment",
+    "title": "Edit comment",
+    "description": "Edit the user's own comment.",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "comment_id",
+        "type": "string",
+        "required": true,
+        "description": "Comment UUID"
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "required": true,
+        "description": "New markdown content"
+      }
+    ]
+  },
+  {
+    "name": "delete-comment",
+    "title": "Delete comment",
+    "description": "Delete a comment (author or project admin).",
+    "write": true,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      },
+      {
+        "name": "comment_id",
+        "type": "string",
+        "required": true,
+        "description": "Comment UUID"
+      }
+    ]
+  },
+  {
+    "name": "get-task-activity",
+    "title": "Get task activity",
+    "description": "Change history of a task.",
+    "write": false,
+    "params": [
+      {
+        "name": "project_key",
+        "type": "string",
+        "required": true,
+        "description": "Project key, uppercase, e.g. ENG"
+      },
+      {
+        "name": "task_number",
+        "type": "integer",
+        "required": true,
+        "description": "Task number within the project, e.g. 42 for ENG-42"
+      }
+    ]
+  }
+]
